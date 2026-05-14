@@ -1,0 +1,4 @@
+interface:
+  display_name: "Auto-K MCP"
+  short_description: "Use Auto-K MCP for product graphs."
+  default_prompt: "Use Auto-K MCP to create or improve a product graph, validate it, and produce agent-ready task specs."
