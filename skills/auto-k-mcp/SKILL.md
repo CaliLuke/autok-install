@@ -1,6 +1,6 @@
 ---
 name: auto-k-mcp
-description: Use Auto-K through its MCP server to build product knowledge graphs, run PRD/design/planning workflows, use backend-provided prompts, validate graph quality, and produce agent-ready task specs. Use when an Auto-K MCP server is connected, when the user asks to create or improve product graphs, turn sources into requirements/design/tasks, generate PRDs, plan implementation work, or dispatch agents from Auto-K task specs.
+description: Use Auto-K through its MCP server to build product knowledge graphs, follow canonical Auto-K workflow skills, use backend-provided prompts, validate graph quality, and produce agent-ready task specs. Use when an Auto-K MCP server is connected, when the user asks to create or improve product graphs, turn sources into requirements/design/tasks, write Gherkin-backed behavior, plan implementation work, or dispatch agents from Auto-K task specs.
 ---
 
 # Auto-K MCP
@@ -14,8 +14,8 @@ If Auto-K MCP tools are not available in the current agent session, tell the use
 1. Start by selecting an Auto-K project with the `project` tool.
 2. Discover the available tool surface with `search_tools` when unsure.
 3. Discover graph types with `get_full_schema` or `describe_type` before creating nodes.
-4. Prefer Auto-K's MCP prompts and content library over hand-written workflows.
-5. Build the graph in this order: PRD generation, technical design, project planning.
+4. Prefer Auto-K's MCP prompts and canonical content skills over hand-written workflows.
+5. Start with `autok-standard`, then follow the workflow skill it names for the current phase.
 6. Run `graph_check` before finishing a phase or presenting graph work as complete.
 7. Use `get_task_spec` as the implementation-agent briefing. If the task spec lacks files, code patterns, done conditions, or predecessor context, improve the graph instead of writing a long custom prompt.
 
@@ -43,11 +43,11 @@ source(action="create", filename="brief.md", content="...", content_type="text/m
 source(action="list")
 ```
 
-## Workflows
+## Canonical Skills
 
-Follow one workflow at a time. Load detailed workflow guidance only when needed:
+Follow one canonical skill at a time. Load detailed guidance only when needed:
 
-- PRD and discovery work: read [references/workflows.md](references/workflows.md)
+- Auto-K workflow and quality gates: read [references/workflows.md](references/workflows.md)
 - Tool selection and call patterns: read [references/tools.md](references/tools.md)
 - Backend MCP prompts: read [references/prompts.md](references/prompts.md)
 
@@ -55,9 +55,13 @@ Use the content library when it is available:
 
 ```text
 browse_content()
-read_content(uri="workflows/prd-generation")
-read_content(uri="workflows/technical-design")
-read_content(uri="workflows/project-planning")
+read_content(uri="skills/autok-standard")
+read_content(uri="skills/grill-the-idea")
+read_content(uri="skills/domain-mapper")
+read_content(uri="skills/behavior-builder")
+read_content(uri="skills/requirement-distiller")
+read_content(uri="skills/design-fragment-author")
+read_content(uri="skills/agent-ready-task-planner")
 ```
 
 ## Prompt Use
@@ -66,10 +70,10 @@ Auto-K exposes backend-owned prompts over MCP. When the agent supports MCP promp
 
 ```text
 prompts/list
-prompts/get(name="implementation.agent_ready_task_writer")
+prompts/get(name="autok-standard")
 ```
 
-Prompts are argument-free in the first public version. Treat the returned prompt body as task guidance, then use Auto-K tools to inspect and mutate the graph.
+Treat the returned prompt body as task guidance, then use Auto-K tools to inspect and mutate the graph.
 
 ## Quality Gates
 

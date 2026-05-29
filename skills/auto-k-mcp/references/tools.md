@@ -66,10 +66,8 @@ Prefer `connect_nodes(action="upsert")` when building graph relations to make re
 
 | Tool | Use |
 | --- | --- |
-| `browse_content` | List workflows, templates, and guides. |
-| `read_content` | Read one workflow, template, or guide. |
-| `get_workflow` | Get a workflow document for graph construction. |
-| `get_template` | Get a document template. |
+| `browse_content` | List canonical Auto-K skills and current guides. |
+| `read_content` | Read one canonical skill or guide. Start with `skills/autok-standard`. |
 | `comment` | Read, create, reply to, or resolve artifact comment threads. |
 
 ## Error Handling

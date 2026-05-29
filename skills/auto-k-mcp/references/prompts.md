@@ -2,42 +2,35 @@
 
 Auto-K exposes backend-owned prompts through MCP. When the agent supports MCP prompts, call `prompts/list` and `prompts/get` instead of copying prompt text from this reference.
 
-The first backend prompt catalog is argument-free: fetch the prompt body, follow its instructions, and use Auto-K MCP tools for graph inspection and mutation.
+The canonical prompt catalog mirrors the Auto-K skill catalog surfaced by `browse_content()` and `read_content("skills/...")`.
 
 ## Prompt Catalog
 
 | Prompt | Use |
 | --- | --- |
-| `chat.explain_workspace` | Explain current Auto-K workspace context for newcomers. |
-| `chat.next_steps` | Turn current context into an action plan. |
-| `chat.refine` | Make the previous assistant response sharper. |
-| `chat.summarize` | Summarize artifacts with findings, risks, and actions. |
-| `persona.deep_dive` | Generate rich personas with pains, goals, and graph relations. |
-| `planning.pain_goal_bridge` | Transform feedback into graph-ready pain and user-goal pairs. |
-| `planning.epic_story_architect` | Generate epic-to-story hierarchy with acceptance criteria. |
-| `planning.stakeholder_interview` | Generate a stakeholder interview script for graph discovery. |
-| `requirements.risk_scanner` | Identify risks and concrete mitigation strategies. |
-| `requirements.prd_renderer` | Render a complete PRD from graph contents. |
-| `review.graph_completeness_fixer` | Turn graph quality warnings into concrete fixes. |
-| `design.schema_api` | Generate schema and API design fragments from stories. |
-| `design.screen_behavior` | Generate screen layouts and behavior design fragments. |
-| `design.security_auth` | Generate security design covering auth, permissions, and data protection. |
-| `implementation.agent_ready_task_writer` | Generate tasks detailed enough for autonomous AI implementation. |
-| `implementation.milestone_organizer` | Organize tasks into milestones with critical path awareness. |
+| `autok-standard` | Start every Auto-K project or agent session and choose the next workflow skill. |
+| `grill-the-idea` | Interview a rough idea until goals, actors, behavior, constraints, risks, and unknowns are clear. |
+| `domain-mapper` | Formalize an approved idea brief into domain concepts, personas, pains, goals, metrics, risks, and mitigations. |
+| `behavior-builder` | Turn domain language into epics, user stories, acceptance criteria, and graph relations. |
+| `requirement-distiller` | Extract atomic functional and non-functional requirements from accepted behavior. |
+| `design-fragment-author` | Turn accepted behavior and requirements into technical design fragments. |
+| `agent-ready-task-planner` | Convert graph context and technical design into TDD-ready implementation tasks. |
+| `graph-completeness-audit` | Verify graph coherence before approval, design, task planning, implementation, or documentation review. |
+| `traceability-review` | Verify implementation work traces back to product intent. |
+| `task-spec-check` | Check whether `get_task_spec` has enough context for test-first implementation. |
+| `tdd-loop` | Implement Auto-K tasks through red, green, refactor. |
+| `autok-to-code-sync` | Move accepted Auto-K artifacts into code, tests, or implementation tasks. |
+| `code-to-autok-sync` | Inspect an existing codebase and propose graph updates for missing product knowledge. |
+| `documentation-rot-scanner` | Find stale, contradicted, duplicated, or orphaned documentation. |
+| `ask-one-question` | Ask one high-leverage question when ambiguity would create the wrong artifact, relation, task, test, or code change. |
+| `gherkin-coach` | Turn vague behavior into focused Gherkin scenarios for Auto-K and TDD. |
 
 ## Prompt Workflow
 
-Use prompts as workflow accelerators, not as replacements for graph validation.
-
-Example:
+Start with:
 
 ```text
-prompts/get(name="implementation.agent_ready_task_writer")
-search_graph(types=["design_fragment", "user_story", "requirement"], include_relations=true)
-create_nodes(nodes=[...])
-connect_nodes(action="upsert", edges=[...])
-graph_check()
-get_task_spec(task_id="TASK-...")
+prompts/get(name="autok-standard")
 ```
 
-After using any prompt that mutates or plans graph content, run `graph_check`.
+Then fetch the next prompt named by Auto-K Standard for the current phase. After using any prompt that mutates or plans graph content, run `graph_check`.

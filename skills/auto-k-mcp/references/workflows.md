@@ -1,97 +1,47 @@
-# Auto-K Workflows
+# Auto-K Workflow Skills
 
 Use Auto-K as a graph-first product workflow. Documents and task briefings are views of the graph, not the source of truth.
 
-## Pipeline
+Start every project or agent session with:
 
-1. PRD generation: capture goals, personas, pains, stories, requirements, risks, and mitigations.
-2. Technical design: create design fragments that bridge stories and requirements to implementation.
-3. Project planning: create tasks, done-when criteria, milestones, and task dependencies.
+```text
+read_content(uri="skills/autok-standard")
+```
+
+Auto-K Standard names the next skill to use. Load that skill from MCP instead of relying on older legacy workflows.
+
+## Main Workflow
+
+1. `grill-the-idea`: clarify a rough idea until the goal, actors, behavior, constraints, success signals, risks, and unknowns are clear.
+2. `domain-mapper`: turn the approved idea brief into reusable domain concepts, personas, pains, goals, metrics, risks, and mitigations.
+3. `behavior-builder`: create epics, user stories, acceptance criteria, and graph relations for product behavior.
+4. `requirement-distiller`: extract atomic functional and non-functional requirements from stories, acceptance criteria, stakeholder limits, and edge cases.
+5. `design-fragment-author`: create technical design fragments that bridge accepted behavior and requirements to implementation.
+6. `agent-ready-task-planner`: create TDD-ready implementation tasks with linked context, done-when criteria, dependencies, and verification.
 
 Do not skip forward unless the graph has enough prerequisite context. Run `graph_check` between phases.
 
-## PRD Generation
+## Quality Skills
 
-Use when starting from stakeholder notes, raw product context, research, or an empty project.
+Use these skills around the main workflow:
 
-Recommended order:
+| Skill | Use |
+| --- | --- |
+| `gherkin-coach` | Tighten vague or untestable behavior into focused Gherkin scenarios. |
+| `graph-completeness-audit` | Check graph coherence and coverage before moving phases. |
+| `traceability-review` | Verify task-to-story-to-requirement traceability. |
+| `task-spec-check` | Verify `get_task_spec` is complete enough for an implementation agent. |
+| `tdd-loop` | Implement work through red, green, refactor from Auto-K task context. |
+| `ask-one-question` | Resolve one blocking ambiguity before creating graph artifacts or code. |
 
-1. Create project goals and metrics.
-2. Create personas.
-3. Create pains and user goals.
-4. Create epics.
-5. Create user stories.
-6. Create acceptance criteria.
-7. Create requirements.
-8. Create risks and mitigations.
-
-Core relations:
-
-| From | Relation | To |
-| --- | --- | --- |
-| persona | suffers | pain |
-| persona | aspiration | user_goal |
-| persona | acts | user_story |
-| epic | story_grouping | user_story |
-| user_story | verifies | acceptance |
-| user_story | satisfies | requirement |
-| risk | threatens | project_goal or epic |
-| mitigation | mitigates | risk |
-
-Useful calls:
+## Useful Calls
 
 ```text
+browse_content()
+read_content(uri="skills/autok-standard")
+read_content(uri="skills/gherkin-coach")
 get_graph_summary()
-search_graph(types=["persona", "project_goal", "pain"], include_relations=true)
-create_nodes(nodes=[...])
-connect_nodes(action="upsert", edges=[...])
+search_graph(types=["user_story", "requirement", "design_fragment"], include_relations=true)
 graph_check()
-```
-
-## Technical Design
-
-Use after user stories and requirements exist.
-
-First inspect:
-
-```text
-graph_check()
-search_graph(types=["user_story", "requirement"], include_relations=true)
-list_fragment_by_type()
-```
-
-Create design fragments for schema, API, screen, component, behavior, business logic, integration, infrastructure, security, and architecture concerns as needed. Link each design fragment to the stories and requirements it realizes.
-
-Useful call:
-
-```text
-create_design_fragment(...)
-```
-
-## Project Planning
-
-Use after design fragments exist.
-
-Tasks must be small enough for an implementation agent and rich enough that `get_task_spec` is the full briefing.
-
-For each task include:
-
-- Goal and context
-- Exact files to read, modify, or create
-- Concrete implementation notes and code patterns
-- Agent pitfalls
-- Tests and verification steps
-- Done-when criteria
-
-Create `done_when` nodes and link them to tasks with `completes_when`. Link tasks to design fragments with `implemented_by`. Add dependencies through `task`.
-
-Useful calls:
-
-```text
-search_graph(types=["task"], include_relations=true)
-create_nodes(nodes=[...])
-connect_nodes(action="upsert", edges=[...])
-task(action="add_dep", predecessor_id="TASK-1", successor_id="TASK-2")
-task(action="validate")
-get_task_spec(task_id="TASK-1")
+get_task_spec(task_id="TASK-...")
 ```
